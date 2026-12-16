@@ -1,60 +1,92 @@
-<p align="center">
-  <img src="assets/logo-256.png" width="128" height="128" alt="Markleaf logo">
-</p>
+<div align="center">
 
-<h1 align="center">Markleaf</h1>
+<img src="assets/logo-256.png" width="120" height="120" alt="Markleaf logo">
 
-<p align="center">A simple, native Markdown editor for macOS, with a live preview.<br>Free software under the MIT License.</p>
+# Markleaf
 
----
+**A simple, native Markdown editor for macOS, with a live preview.**
 
-## Contents
+Write on the left. Read on the right. Nothing else in the way.
 
-- [Features](#features)
-- [Requirements](#requirements) and how to install them
-- [Install to Applications](#install-to-applications)
-- [Run Markleaf](#run-markleaf)
-- [Make Markleaf the default app for Markdown files](#make-markleaf-the-default-app-for-markdown-files)
-- [Using the editor](#using-the-editor)
-- [Keyboard shortcuts](#keyboard-shortcuts)
-- [Update or uninstall](#update-or-uninstall)
-- [Troubleshooting](#troubleshooting)
-- [Project layout](#project-layout)
-- [License](#license)
+[![Platform](https://img.shields.io/badge/platform-macOS%2013%2B-0f766e?logo=apple&logoColor=white)](#-requirements)
+[![Swift](https://img.shields.io/badge/built%20with-Swift-f05138?logo=swift&logoColor=white)](app/Sources)
+[![License](https://img.shields.io/badge/license-MIT-22c55e)](LICENSE)
+[![Free software](https://img.shields.io/badge/free-software-16a34a)](#-license)
 
-## Features
+[Features](#-features) ·
+[Install](#-install) ·
+[Run](#-run-markleaf) ·
+[Shortcuts](#%EF%B8%8F-keyboard-shortcuts) ·
+[Troubleshooting](#-troubleshooting)
 
-- **Three views**: editor only, editor and preview side by side, or preview only. Scrolling stays in sync and the divider can be dragged.
-- **Full Markdown**: headings, lists, tables, task lists, strikethrough, footnotes, callouts, emoji, definition lists, front matter and raw HTML (unsafe HTML is removed).
-- **Code, math and diagrams**: syntax-highlighted code blocks, KaTeX math (`$…$` and `$$…$$`) and Mermaid diagrams.
-- **Comfortable editing**: toolbar, Format menu, find and replace, multiple cursors, automatic list continuation, spell checking.
-- **Outline sidebar** built from your headings, plus live word, character and line counts.
-- **Images**: insert from disk, drag in from Finder, or paste a screenshot.
-- **Export** to HTML or PDF, print, or copy the rendered HTML.
-- **A real Mac app**: tabs, autosave, versions, Open Recent, light and dark appearance.
+<br>
 
-## Requirements
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/screenshot-dark.png">
+  <img src="assets/screenshot-light.png" width="860" alt="Markleaf showing a Markdown document beside its live preview">
+</picture>
+
+</div>
+
+<br>
+
+## ⚡ Quick start
+
+Already have the [requirements](#-requirements)? Three commands:
+
+```sh
+git clone https://github.com/mbelsis/markleaf.git
+cd markleaf
+./build.sh --install
+```
+
+Then press <kbd>⌘</kbd> <kbd>Space</kbd>, type `Markleaf`, and press <kbd>Return</kbd>.
+
+## ✨ Features
+
+| | |
+| :-- | :-- |
+| 🪟 **Three views** | Editor only, side by side, or preview only. Scrolling stays in sync and the divider can be dragged. |
+| 📝 **Full Markdown** | Headings, lists, tables, task lists, strikethrough, footnotes, callouts, emoji, definition lists, front matter and raw HTML (unsafe HTML is removed). |
+| 🎨 **Code, math, diagrams** | Syntax-highlighted code blocks, KaTeX math (`$…$` and `$$…$$`) and Mermaid diagrams. |
+| ⌨️ **Comfortable editing** | Toolbar, Format menu, find and replace, multiple cursors, automatic list continuation, spell checking. |
+| 🧭 **Outline and counts** | A sidebar built from your headings, plus live word, character and line counts. |
+| 🖼️ **Images** | Insert from disk, drag in from Finder, or paste a screenshot. |
+| 📤 **Export** | HTML or PDF, print, or copy the rendered HTML. |
+| 🍎 **A real Mac app** | Tabs, autosave, versions, Open Recent, light and dark appearance. |
+
+<div align="center">
+<table>
+<tr>
+<td align="center"><img src="assets/screenshot-light.png" width="420" alt="Markleaf in light appearance"><br><sub>Light</sub></td>
+<td align="center"><img src="assets/screenshot-dark.png" width="420" alt="Markleaf in dark appearance with the outline open"><br><sub>Dark, with the outline open</sub></td>
+</tr>
+</table>
+</div>
+
+## 📋 Requirements
 
 | What | Why |
-| --- | --- |
-| macOS 13 or later | The app targets macOS 13 |
-| Xcode Command Line Tools | Provide `swiftc`, which compiles the app |
-| Node.js 18 or later | Provides `node` and `npm`, which bundle the editor |
+| :-- | :-- |
+| **macOS 13** or later | The app targets macOS 13 |
+| **Xcode Command Line Tools** | Provide `swiftc`, which compiles the app |
+| **Node.js 18** or later | Provides `node` and `npm`, which bundle the editor |
 
 An internet connection is needed for the first build only, to download the editor's JavaScript libraries.
 
-### Check what you already have
-
-Open **Terminal** (press ⌘Space, type `Terminal`, press Return) and run:
+**Check what you already have.** Open **Terminal** (press <kbd>⌘</kbd> <kbd>Space</kbd>, type `Terminal`, press <kbd>Return</kbd>) and run:
 
 ```sh
 swiftc --version
 node --version
 ```
 
-If both print a version number, skip ahead to [Install to Applications](#install-to-applications). If either says `command not found`, install it as described below.
+If both print a version number, skip ahead to [Install](#-install). If either says `command not found`, open the matching section below.
 
-### Install the Xcode Command Line Tools (for `swiftc`)
+<details>
+<summary><b>Install the Xcode Command Line Tools</b> (for <code>swiftc</code>)</summary>
+
+<br>
 
 1. In Terminal, run:
 
@@ -73,7 +105,12 @@ If both print a version number, skip ahead to [Install to Applications](#install
 
 You do not need the full Xcode app from the App Store. If the command replies that the tools are already installed, you are done with this step.
 
-### Install Node.js (for `node`)
+</details>
+
+<details>
+<summary><b>Install Node.js</b> (for <code>node</code>)</summary>
+
+<br>
 
 The easiest way is with [Homebrew](https://brew.sh), the Mac package manager.
 
@@ -101,14 +138,19 @@ The easiest way is with [Homebrew](https://brew.sh), the Mac package manager.
 
 **Without Homebrew:** download the macOS installer (LTS version) from <https://nodejs.org>, open it, and follow the steps. Then open a new Terminal window and run `node --version`.
 
-## Install to Applications
+</details>
+
+## 📦 Install
 
 1. Open **Terminal**.
-2. Go to the project folder (adjust the path if you keep it somewhere else):
+2. Download the source and go into its folder:
 
    ```sh
-   cd ~/Documents/GitHub.nosync/md-editor
+   git clone https://github.com/mbelsis/markleaf.git
+   cd markleaf
    ```
+
+   Already have the folder? Just `cd` into it.
 
 3. Build and install in one step:
 
@@ -124,65 +166,108 @@ The easiest way is with [Homebrew](https://brew.sh), the Mac package manager.
    ✓ Markleaf is now the default app for Markdown files
    ```
 
-That's it. Markleaf is now in your Applications folder, and double-clicking a `.md` file opens it in Markleaf.
+That's it. Markleaf is in your Applications folder, and double-clicking a `.md` file opens it in Markleaf.
 
-**Prefer to install by hand?** Run `./build.sh` (without `--install`), then open the `build` folder in Finder and drag **Markleaf** into **Applications**.
+> [!TIP]
+> Prefer to install by hand? Run `./build.sh` without `--install`, open the `build` folder in Finder, and drag **Markleaf** into **Applications**.
 
-## Run Markleaf
+## 🚀 Run Markleaf
 
-Any of these works:
-
-- **Spotlight**: press ⌘Space, type `Markleaf`, press Return.
-- **Finder**: open the **Applications** folder and double-click **Markleaf**.
-- **Launchpad**: click the Markleaf leaf icon.
-- **Terminal**: `open -a Markleaf`, or `open -a Markleaf notes.md` to open a specific file.
-
-To keep it handy, right-click its Dock icon while it is running and choose **Options > Keep in Dock**.
+| How | Steps |
+| :-- | :-- |
+| **Spotlight** | Press <kbd>⌘</kbd> <kbd>Space</kbd>, type `Markleaf`, press <kbd>Return</kbd> |
+| **Finder** | Open **Applications** and double-click **Markleaf** |
+| **Launchpad** | Click the green leaf icon |
+| **Terminal** | `open -a Markleaf`, or `open -a Markleaf notes.md` to open a file |
+| **A Markdown file** | Double-click any `.md` file |
 
 A new, empty document opens on launch. Choose **Help > Markdown Guide** for a sample document that demonstrates every feature.
 
-## Make Markleaf the default app for Markdown files
+To keep Markleaf handy, right-click its Dock icon while it is running and choose **Options > Keep in Dock**.
+
+<details>
+<summary><b>Set Markleaf as the default app for Markdown files by hand</b></summary>
+
+<br>
 
 `./build.sh --install` does this for you. If you installed by hand, or another app has since taken over, set it in Finder:
 
-1. In Finder, select any `.md` file and press ⌘I (Get Info).
+1. Select any `.md` file and press <kbd>⌘</kbd> <kbd>I</kbd> (Get Info).
 2. Under **Open with**, choose **Markleaf**.
 3. Click **Change All…** and confirm.
 
-From then on, double-clicking a Markdown file opens it in Markleaf. You can also drag a file onto the Markleaf icon in the Dock.
+</details>
 
-## Using the editor
+## 🖊️ Using the editor
 
 - **Write on the left, read on the right.** The preview updates as you type.
 - **Switch views** with the Editor / Split / Preview control at the top right.
 - **Format text** with the toolbar or the **Format** menu. Commands apply to the selection, or to the word under the cursor.
 - **Tick tasks** by clicking a checkbox in the preview; the source updates.
 - **Jump around** with the outline sidebar, or double-click anything in the preview to go to that line in the editor.
-- **Add images** with **Format > Image…**, by dragging image files into the window, or by pasting a screenshot. Pasted images are saved in an `assets` folder next to your document, so save the document first.
-- **Saving**: once a document has a file, changes are saved automatically. **File > Revert to Saved** goes back to earlier versions.
-- **Export** from the **File** menu. Exported HTML is a single file; if the document contains math, it loads the math stylesheet from the internet.
+- **Add images** with **Format > Image…**, by dragging image files into the window, or by pasting a screenshot.
+- **Export** from the **File** menu.
 
-## Keyboard shortcuts
+> [!NOTE]
+> Once a document has a file, changes are saved automatically. **File > Revert to Saved** goes back to earlier versions.
 
-| Action | Shortcut | | Action | Shortcut |
-| --- | --- | --- | --- | --- |
-| Bold | ⌘B | | Editor only | ⌘1 |
-| Italic | ⌘I | | Editor and preview | ⌘2 |
-| Strikethrough | ⇧⌘X | | Preview only | ⌘3 |
-| Inline code | ⌘E | | Outline | ⇧⌘O |
-| Highlight | ⇧⌘H | | Zoom in / out | ⌘= / ⌘- |
-| Link | ⌘K | | Actual size | ⌘0 |
-| Image | ⇧⌘I | | Find and replace | ⌘F |
-| Heading 1–6 | ⌥⌘1 – ⌥⌘6 | | Find next / previous | ⌘G / ⇧⌘G |
-| Body text | ⌥⌘0 | | Export as HTML | ⇧⌘E |
-| Bulleted list | ⇧⌘8 | | Export as PDF | ⇧⌘P |
-| Numbered list | ⇧⌘7 | | Print | ⌘P |
-| Task list | ⇧⌘L | | Copy as HTML | ⌥⇧⌘C |
-| Quote | ⇧⌘. | | Full screen | ⌃⌘F |
-| Code block | ⌥⌘C | | Math block | ⌥⌘M |
-| Table | ⌥⌘T | | Footnote | ⌥⌘F |
+> [!NOTE]
+> Pasted images are saved in an `assets` folder next to your document, so save the document first. Exported HTML is a single file; if the document contains math, it loads the math stylesheet from the internet.
 
-## Update or uninstall
+## ⌨️ Keyboard shortcuts
+
+<table>
+<tr><th>Formatting</th><th>Blocks</th><th>View and file</th></tr>
+<tr valign="top">
+<td>
+
+| Action | Keys |
+| :-- | :-- |
+| Bold | <kbd>⌘</kbd> <kbd>B</kbd> |
+| Italic | <kbd>⌘</kbd> <kbd>I</kbd> |
+| Strikethrough | <kbd>⇧</kbd> <kbd>⌘</kbd> <kbd>X</kbd> |
+| Inline code | <kbd>⌘</kbd> <kbd>E</kbd> |
+| Highlight | <kbd>⇧</kbd> <kbd>⌘</kbd> <kbd>H</kbd> |
+| Link | <kbd>⌘</kbd> <kbd>K</kbd> |
+| Image | <kbd>⇧</kbd> <kbd>⌘</kbd> <kbd>I</kbd> |
+| Heading 1–6 | <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>1</kbd>–<kbd>6</kbd> |
+| Body text | <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>0</kbd> |
+
+</td>
+<td>
+
+| Action | Keys |
+| :-- | :-- |
+| Bulleted list | <kbd>⇧</kbd> <kbd>⌘</kbd> <kbd>8</kbd> |
+| Numbered list | <kbd>⇧</kbd> <kbd>⌘</kbd> <kbd>7</kbd> |
+| Task list | <kbd>⇧</kbd> <kbd>⌘</kbd> <kbd>L</kbd> |
+| Quote | <kbd>⇧</kbd> <kbd>⌘</kbd> <kbd>.</kbd> |
+| Code block | <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>C</kbd> |
+| Math block | <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>M</kbd> |
+| Table | <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>T</kbd> |
+| Footnote | <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>F</kbd> |
+| Horizontal rule | <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>-</kbd> |
+
+</td>
+<td>
+
+| Action | Keys |
+| :-- | :-- |
+| Editor only | <kbd>⌘</kbd> <kbd>1</kbd> |
+| Editor and preview | <kbd>⌘</kbd> <kbd>2</kbd> |
+| Preview only | <kbd>⌘</kbd> <kbd>3</kbd> |
+| Outline | <kbd>⇧</kbd> <kbd>⌘</kbd> <kbd>O</kbd> |
+| Zoom in / out | <kbd>⌘</kbd> <kbd>=</kbd> / <kbd>⌘</kbd> <kbd>-</kbd> |
+| Find and replace | <kbd>⌘</kbd> <kbd>F</kbd> |
+| Export as HTML | <kbd>⇧</kbd> <kbd>⌘</kbd> <kbd>E</kbd> |
+| Export as PDF | <kbd>⇧</kbd> <kbd>⌘</kbd> <kbd>P</kbd> |
+| Copy as HTML | <kbd>⌥</kbd> <kbd>⇧</kbd> <kbd>⌘</kbd> <kbd>C</kbd> |
+
+</td>
+</tr>
+</table>
+
+## 🔄 Update or uninstall
 
 **Update Markleaf** to the latest version: quit Markleaf, then run this in the project folder:
 
@@ -209,37 +294,63 @@ The Xcode Command Line Tools update through **System Settings > General > Softwa
 defaults delete local.markleaf.app
 ```
 
-## Troubleshooting
+## 🩺 Troubleshooting
 
-**“xcode-select: error” or `swiftc: command not found`**
-Install the Command Line Tools with `xcode-select --install`, then build again.
+<details>
+<summary><b>“xcode-select: error” or <code>swiftc: command not found</code></b></summary>
+<br>
+Install the Command Line Tools with <code>xcode-select --install</code>, then build again. See <a href="#-requirements">Requirements</a>.
+</details>
 
-**`node: command not found`**
-Install Node.js from <https://nodejs.org>, open a new Terminal window, then build again.
+<details>
+<summary><b><code>node: command not found</code></b></summary>
+<br>
+Install Node.js with <code>brew install node</code> or from <a href="https://nodejs.org">nodejs.org</a>, open a new Terminal window, then build again.
+</details>
 
-**`permission denied: ./build.sh`**
-Run `chmod +x build.sh`, then try again.
+<details>
+<summary><b><code>permission denied: ./build.sh</code></b></summary>
+<br>
+Run <code>chmod +x build.sh</code>, then try again.
+</details>
 
-**macOS says the app cannot be opened**
-This can happen if you copy the built app to a different Mac, because it is signed only for the Mac that built it. Right-click the app, choose **Open**, then **Open** again. Building on the Mac where you use it avoids this.
+<details>
+<summary><b>macOS says the app cannot be opened</b></summary>
+<br>
+This can happen if you copy the built app to a different Mac, because it is signed only for the Mac that built it. Right-click the app, choose <b>Open</b>, then <b>Open</b> again. Building on the Mac where you use it avoids this.
+</details>
 
-**The icon did not change after a rebuild**
-Delete `build/AppIcon.icns` and build again; then relaunch the Dock with `killall Dock`.
+<details>
+<summary><b>The icon did not change after a rebuild</b></summary>
+<br>
+Delete <code>build/AppIcon.icns</code> and build again, then relaunch the Dock with <code>killall Dock</code>.
+</details>
 
-## Project layout
+<details>
+<summary><b>Markleaf appears more than once in Spotlight or Launchpad</b></summary>
+<br>
+A copy was left in the project's <code>build</code> folder. Delete <code>build/Markleaf.app</code>, or run <code>./build.sh --install</code>, which moves the app instead of copying it.
+</details>
+
+## 🗂️ Project layout
 
 | Path | Contents |
-| --- | --- |
+| :-- | :-- |
 | `app/Sources/` | Swift code: documents, windows, menus, export |
 | `app/Info.plist` | App metadata and file associations |
 | `app/Resources/Guide.md` | The sample shown by Help > Markdown Guide |
 | `web/` | The editor and preview (`src/main.js`, `preview.css`, `ui.css`) |
-| `scripts/make-icon.swift` | Draws the app icon |
-| `assets/` | Logo images |
+| `scripts/` | Draws the app icon; sets the default app |
+| `assets/` | Logo and screenshots |
 | `build.sh` | Builds and installs the app |
 
-## License
+## 📄 License
 
-Markleaf is free software, released under the [MIT License](LICENSE). You may use, copy, modify and share it, including commercially, as long as the license notice is kept.
+Markleaf is **free software**, released under the [MIT License](LICENSE). You may use, copy, modify and share it, including commercially, as long as the license notice is kept.
 
 It bundles these open-source libraries, each under its own license: CodeMirror, markdown-it and its plugins, KaTeX, Mermaid and morphdom (MIT), highlight.js (BSD 3-Clause) and DOMPurify (Apache 2.0 / MPL 2.0).
+
+<div align="center">
+<br>
+<sub>© 2026 Belsis Meletis · Made for people who just want to write.</sub>
+</div>

@@ -11,7 +11,7 @@
 ## Contents
 
 - [Features](#features)
-- [Requirements](#requirements)
+- [Requirements](#requirements) and how to install them
 - [Install to Applications](#install-to-applications)
 - [Run Markleaf](#run-markleaf)
 - [Make Markleaf the default app for Markdown files](#make-markleaf-the-default-app-for-markdown-files)
@@ -35,22 +35,71 @@
 
 ## Requirements
 
-| What | Why | How to get it |
-| --- | --- | --- |
-| macOS 13 or later | The app targets macOS 13 | — |
-| Xcode Command Line Tools | Compiles the app | `xcode-select --install` |
-| Node.js 18 or later | Bundles the editor | <https://nodejs.org> or `brew install node` |
+| What | Why |
+| --- | --- |
+| macOS 13 or later | The app targets macOS 13 |
+| Xcode Command Line Tools | Provide `swiftc`, which compiles the app |
+| Node.js 18 or later | Provides `node` and `npm`, which bundle the editor |
 
 An internet connection is needed for the first build only, to download the editor's JavaScript libraries.
 
-To check what you already have, open **Terminal** (press ⌘Space, type `Terminal`, press Return) and run:
+### Check what you already have
+
+Open **Terminal** (press ⌘Space, type `Terminal`, press Return) and run:
 
 ```sh
 swiftc --version
 node --version
 ```
 
-Both commands should print a version number.
+If both print a version number, skip ahead to [Install to Applications](#install-to-applications). If either says `command not found`, install it as described below.
+
+### Install the Xcode Command Line Tools (for `swiftc`)
+
+1. In Terminal, run:
+
+   ```sh
+   xcode-select --install
+   ```
+
+2. A window appears. Click **Install**, agree to the license, and wait for the download to finish (several minutes).
+3. Confirm it worked:
+
+   ```sh
+   swiftc --version
+   ```
+
+   It should print something like `Apple Swift version 6.x`.
+
+You do not need the full Xcode app from the App Store. If the command replies that the tools are already installed, you are done with this step.
+
+### Install Node.js (for `node`)
+
+The easiest way is with [Homebrew](https://brew.sh), the Mac package manager.
+
+1. If you do not have Homebrew yet (`brew --version` says `command not found`), install it:
+
+   ```sh
+   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+   ```
+
+   When it finishes, it prints two or three **Next steps** commands that add `brew` to your PATH. Copy and run them, then open a new Terminal window.
+
+2. Install Node.js:
+
+   ```sh
+   brew install node
+   ```
+
+3. Confirm it worked:
+
+   ```sh
+   node --version
+   ```
+
+   It should print `v18` or higher.
+
+**Without Homebrew:** download the macOS installer (LTS version) from <https://nodejs.org>, open it, and follow the steps. Then open a new Terminal window and run `node --version`.
 
 ## Install to Applications
 
@@ -135,7 +184,24 @@ From then on, double-clicking a Markdown file opens it in Markleaf. You can also
 
 ## Update or uninstall
 
-**Update** after changing the code: quit Markleaf, then run `./build.sh --install` again.
+**Update Markleaf** to the latest version: quit Markleaf, then run this in the project folder:
+
+```sh
+git pull
+./build.sh --install
+```
+
+If you changed the code yourself, skip `git pull` and just run `./build.sh --install`.
+
+**Update the tools** used to build it, with [Homebrew](https://brew.sh):
+
+```sh
+brew update            # refresh Homebrew's list of versions
+brew upgrade node      # Node.js, used to bundle the editor
+brew upgrade gh        # GitHub CLI, only needed if you publish changes
+```
+
+The Xcode Command Line Tools update through **System Settings > General > Software Update**.
 
 **Uninstall**: quit Markleaf and drag it from Applications to the Trash. To also remove its saved settings:
 
